@@ -1,9 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include  <stdbool.h>
 
 #define MAX_LEN 1000
 #define LINE_LEN 80
+
+char line[MAX_LEN];
+char longest[MAX_LEN];
 
 void countOccurence(int arr[],char *s);
 void printFrequency(int arr[],char *s);
@@ -12,6 +16,9 @@ void passByReference(int *a);
 void lineGreaterThan80();
 void reverse();
 char *getInput();
+bool checkLongest(int ipLen,int lonLen);
+void longestLine();
+int copy(char ip[]);
 
 int main(void) {
     // int c;
@@ -112,10 +119,36 @@ char *getInput() {
     while ((c=getchar())!=EOF ) {
         if (len==16-1) {
             char *temp=realloc(s,sizeof(char)*(len+16));
+            free(s);
             s=temp;
         }
+        if (c=='\n')break;;
         s[len++]=c;
     }
     s[len]='\0';
     return s;
+}
+
+void longestLine() {
+    char *s;
+    extern char line[];
+    int lonLen=0;
+    while ((s=getInput())!=NULL) {
+        int len=copy(s);
+        if (lonLen==0)lonLen=len;
+        if (checkLongest(len,lonLen)) {
+            lonLen=copy(line);
+        }
+    }
+}
+int copy(char ip[]) {
+    extern char line[];
+    extern char longest[];
+    int i=0;
+    while ((line[i]=ip[i])!='\0')i++;
+    line[i]='\0';
+    return i;
+}
+bool checkLongest(int ipLen,int lonLen) {
+    return ipLen>lonLen;
 }
